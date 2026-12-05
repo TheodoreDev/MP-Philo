@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les arcanes de la création · CPGE MP</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      /* Palette des 5 pôles & œuvres */
+      --blue: #3b82f6;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1d4ed8;
+
+      --orange: #f59e0b;
+      --orange-deep: #f97316;
+      --orange-bg: #fffbeb;
+      --orange-border: #fde68a;
+      --orange-text: #b45309;
+
+      --teal: #14b8a6;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+      --teal-text: #0f766e;
+
+      --purple: #a855f7;
+      --purple-bg: #faf5ff;
+      --purple-border: #e9d5ff;
+      --purple-text: #7e22ce;
+
+      --pink: #db2777;
+      --pink-bg: #fdf2f8;
+      --pink-border: #fbcfe8;
+      --pink-text: #be185d;
+
+      --gray-node: #94a3b8;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: 76px;
+      padding-bottom: 64px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       TOP FIXED NAVIGATION BAR
+       ========================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--pink));
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-tab {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 190px;
+      flex: 0 1 230px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 28px 7px 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    .search-input:focus {
+      background: var(--bg-card);
+      border-color: var(--text-main);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      display: none;
+      padding: 2px 4px;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    /* Highlight for search matches */
+    .search-hit {
+      outline: 2px solid #eab308 !important;
+      outline-offset: 2px;
+      background-color: #fefce8 !important;
+      transition: all 0.2s ease;
+    }
+
+    .search-dim {
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SECTIONS
+       ========================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .chart-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-section.hidden {
+      display: none;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    .section-title span.light {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       GRAPHIQUE 1 : CARTE MENTALE (5 PÔLES)
+       ========================================================================== */
+    .central-node {
+      border: 1.5px solid #334155;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      padding: 16px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .central-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .central-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-text {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .toggle-all-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-med);
+      background: var(--bg-card);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .toggle-all-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Branches container */
+    .branches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .branch {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    /* Colored vertical line on the left of each branch */
+    .branch::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background-color: var(--branch-color);
+      border-radius: 2px;
+    }
+
+    /* Circular node on the line */
+    .branch-dot {
+      position: absolute;
+      left: 1.5px;
+      top: 22px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--branch-color);
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 0 1.5px var(--branch-color);
+      z-index: 2;
+    }
+
+    .branch-box {
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--branch-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+
+    .branch-header {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      transition: background 0.15s ease;
+    }
+
+    .branch-header:hover {
+      background: var(--bg-page);
+    }
+
+    .branch-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .branch-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .branch-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--branch-bg);
+      color: var(--branch-text);
+    }
+
+    .branch-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .branch-collapse-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      background: var(--bg-page);
+    }
+
+    .branch-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 4px 16px 16px 16px;
+    }
+
+    .branch.collapsed .branch-cards {
+      display: none;
+    }
+
+    .notion-card {
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--branch-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .notion-card:hover {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notion-card.dimmed {
+      opacity: 0.25;
+      filter: grayscale(60%);
+    }
+
+    .notion-card.highlighted {
+      background: var(--bg-card);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .notion-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .notion-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .notion-bullets li {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-left: 12px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .notion-bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--branch-color);
+      font-weight: 700;
+    }
+
+    .notion-footer {
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reperes {
+      font-size: 0.73rem;
+      color: var(--text-light);
+      line-height: 1.35;
+    }
+
+    .reperes strong {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .work-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .work-badge {
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+    }
+
+    .work-badge.platon {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .work-badge.zola {
+      background: var(--orange-bg);
+      color: var(--orange-text);
+      border-color: var(--orange-border);
+    }
+
+    .work-badge.woolf {
+      background: var(--pink-bg);
+      color: var(--pink-text);
+      border-color: var(--pink-border);
+    }
+
+    /* ==========================================================================
+       GRAPHIQUE 2 : FRISE HISTORIQUE (6 ÉTAPES)
+       ========================================================================== */
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-step {
+      display: grid;
+      grid-template-columns: 145px 32px 1fr;
+      align-items: stretch;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .timeline-step.hidden-step {
+      display: none;
+    }
+
+    .era-col {
+      text-align: right;
+      padding-top: 12px;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .era-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .era-sub {
+      font-size: 0.7rem;
+      color: var(--text-light);
+    }
+
+    .axis-col {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .axis-col::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: -16px;
+      width: 2px;
+      background: var(--border-med);
+      z-index: 1;
+    }
+
+    .timeline-step:last-child .axis-col::before {
+      bottom: 50%;
+    }
+
+    .axis-node {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--step-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .axis-node.filled {
+      background: var(--step-color);
+    }
+
+    .step-card {
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--step-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .accent-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .accent-badge.blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .accent-badge.orange {
+      background: var(--orange-bg);
+      color: var(--orange-text);
+      border-color: var(--orange-border);
+    }
+
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .step-tag {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .step-thinkers {
+      font-size: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .step-thinkers strong {
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--step-color);
+      margin-right: 6px;
+    }
+
+    .chart-caption {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       GRAPHIQUE 3 : MATRICE DES MODÈLES (2x2)
+       ========================================================================== */
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-demo {
+      width: 18px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chip-demo.prog {
+      border: 2px solid var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .chip-demo.cours {
+      border: 1px solid var(--border-med);
+      background: var(--bg-card);
+    }
+
+    .matrix-wrapper {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .matrix-corner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      padding-right: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    .col-header {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+
+    .col-header-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .col-header-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .row-header {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: right;
+    }
+
+    .row-header-kicker {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .row-header-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .quadrant {
+      border: 1px solid var(--border-light);
+      border-top: 3.5px solid var(--q-color);
+      border-radius: var(--radius-md);
+      background: var(--q-bg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quadrant-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--q-text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .quadrant-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .thinker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .thinker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      color: var(--text-main);
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .thinker-pill strong {
+      font-weight: 700;
+    }
+
+    .thinker-pill .sub {
+      color: var(--text-light);
+      font-size: 0.73rem;
+      font-weight: 400;
+    }
+
+    .thinker-pill.programme {
+      border: 1.8px solid #1e293b;
+    }
+
+    .thinker-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--q-color);
+    }
+
+    .thinker-pill.selected {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .thinker-pill.selected .sub {
+      color: #cbd5e1;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(15, 23, 42, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); }
+    }
+
+    .thinker-pill.pulse {
+      animation: pulseRing 0.75s ease-out;
+    }
+
+    /* Interactive Detail Panel */
+    .detail-panel {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--purple);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .detail-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .detail-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border-med);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .detail-badge.prog {
+      border-color: #1e293b;
+      color: #0f172a;
+      background: var(--bg-card);
+    }
+
+    .detail-text {
+      font-size: 0.86rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .dialectic-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-med);
+    }
+
+    .dialectic-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .dialectic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-med);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.16s ease;
+    }
+
+    .dialectic-btn:hover {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #ffffff;
+    }
+
+    .dialectic-reason {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      width: 100%;
+    }
+
+    .nuance-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .nuance-box strong {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (iPad & Mobile)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .branch-cards {
+        grid-template-columns: 1fr;
+      }
+      .matrix-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .matrix-corner,
+      .col-header,
+      .row-header {
+        display: none;
+      }
+      .quadrant::before {
+        content: attr(data-mobile-axis);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-light);
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-top: 124px;
+      }
+      .chart-section {
+        padding: 18px 14px;
+      }
+      .timeline-step {
+        grid-template-columns: 24px 1fr;
+      }
+      .era-col {
+        grid-column: 2;
+        grid-row: 1;
+        align-items: flex-start;
+        text-align: left;
+        padding: 0 0 4px 0;
+        flex-direction: row;
+        align-items: center;
+      }
+      .axis-col {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+      .step-card {
+        grid-column: 2;
+        grid-row: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FIXED TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Les arcanes de la création · CPGE MP</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigation des graphiques">
+        <button class="nav-tab active" data-view="all">Tout afficher</button>
+        <button class="nav-tab" data-view="mindmap">1. Carte mentale</button>
+        <button class="nav-tab" data-view="timeline">2. Frise historique</button>
+        <button class="nav-tab" data-view="matrix">3. Matrice des modèles</button>
+      </nav>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="quickSearch" class="search-input" placeholder="Rechercher une notion, auteur...">
+        <button id="clearSearch" class="search-clear" title="Effacer">×</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         GRAPHIQUE 1 : CARTE MENTALE EN 5 PÔLES
+         ====================================================================== -->
+    <section id="sec-mindmap" class="chart-section" data-section="mindmap">
+      <h1 class="section-title">
+        Architecture complète du programme sur <strong>Les arcanes de la création</strong> en cinq pôles conceptuels
+      </h1>
+
+      <div class="central-node">
+        <div class="central-kicker">NŒUD CENTRAL · PROGRAMME CPGE MP</div>
+        <div class="central-title">Les arcanes de la création : comprendre le secret sans le détruire</div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group">
+          <span class="filter-label">Filtrer par œuvre :</span>
+          <button class="pill-btn active" data-work="all">Toutes</button>
+          <button class="pill-btn" data-work="platon"><span class="dot" style="background: var(--blue);"></span>Platon</button>
+          <button class="pill-btn" data-work="zola"><span class="dot" style="background: var(--orange);"></span>Zola</button>
+          <button class="pill-btn" data-work="woolf"><span class="dot" style="background: var(--pink);"></span>Woolf</button>
+        </div>
+        <div class="controls-right">
+          <span id="mindmapCounter" class="counter-text">5 branches · 15 notions</span>
+          <button id="toggleAllBranches" class="toggle-all-btn">Tout replier</button>
+        </div>
+      </div>
+
+      <div id="branchesContainer" class="branches-list"></div>
+    </section>
+
+    <!-- ======================================================================
+         GRAPHIQUE 2 : FRISE HISTORIQUE (6 ÉTAPES)
+         ====================================================================== -->
+    <section id="sec-timeline" class="chart-section" data-section="timeline">
+      <h2 class="section-title">
+        Six étapes historiques font passer l'artiste du statut d'<strong>intermédiaire</strong> à celui de <strong>sujet effacé</strong>
+      </h2>
+
+      <div class="timeline-header">
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot" style="background: var(--gray-node);"></span>Avant le créateur</span>
+          <span class="legend-item"><span class="dot" style="background: var(--blue);"></span>Sacralisation</span>
+          <span class="legend-item">
+            <span class="dot" style="background: var(--orange-deep);"></span><span class="dot" style="background: var(--purple); margin-left: -4px;"></span>
+            Démystification &amp; effacement
+          </span>
+        </div>
+
+        <div class="filter-group">
+          <button class="pill-btn active" data-era-filter="all">Tout voir</button>
+          <button class="pill-btn" data-era-filter="sacralisation">Sacralisation</button>
+          <button class="pill-btn" data-era-filter="deconstruction">Déconstruction</button>
+        </div>
+      </div>
+
+      <div id="timelineContainer" class="timeline-list"></div>
+
+      <p class="chart-caption">
+        Cette généalogie retrace le basculement progressif d'un modèle où la création appartient à Dieu ou aux Muses vers le <strong>sacre romantique du génie</strong> (XVIIIe–XIXe siècles), suivi d'une double critique contemporaine : réhabilitation du travail et effacement de la figure de l'Auteur.
+      </p>
+    </section>
+
+    <!-- ======================================================================
+         GRAPHIQUE 3 : MATRICE DES MODÈLES (2x2)
+         ====================================================================== -->
+    <section id="sec-matrix" class="chart-section" data-section="matrix">
+      <h2 class="section-title">
+        Les modèles de création se répartissent entre <strong>dépossession du sujet</strong> et <strong>maîtrise matérielle</strong>
+      </h2>
+
+      <div class="matrix-legend">
+        <span class="legend-chip"><span class="chip-demo prog"></span>Œuvre au programme (Platon, Zola, Woolf)</span>
+        <span class="legend-chip"><span class="chip-demo cours"></span>Penseur du cours</span>
+        <span class="legend-chip">⇄ Posture charnière</span>
+      </div>
+
+      <div class="matrix-wrapper">
+        <!-- Row 0: Headers -->
+        <div class="matrix-corner">
+          <span>ORIGINE →</span>
+          <span>SUJET ↓</span>
+        </div>
+        <div class="col-header">
+          <div class="col-header-kicker">ORIGINE EXTÉRIEURE</div>
+          <div class="col-header-title">Dieu, don ou langage</div>
+        </div>
+        <div class="col-header">
+          <div class="col-header-kicker">ORIGINE IMMANENTE</div>
+          <div class="col-header-title">Travail, matière et forme</div>
+        </div>
+
+        <!-- Row 1: Sujet effacé -->
+        <div class="row-header">
+          <div class="row-header-kicker">STATUT DU SUJET</div>
+          <div class="row-header-title">Sujet effacé ou dépossédé</div>
+        </div>
+        <div id="quad-q1" class="quadrant" data-mobile-axis="Origine extérieure · Sujet effacé" style="--q-color: var(--purple); --q-bg: var(--purple-bg); --q-text: var(--purple-text);"></div>
+        <div id="quad-q2" class="quadrant" data-mobile-axis="Origine immanente · Sujet effacé" style="--q-color: var(--teal); --q-bg: var(--teal-bg); --q-text: var(--teal-text);"></div>
+
+        <!-- Row 2: Sujet souverain -->
+        <div class="row-header">
+          <div class="row-header-kicker">STATUT DU SUJET</div>
+          <div class="row-header-title">Sujet souverain ou lucide</div>
+        </div>
+        <div id="quad-q3" class="quadrant" data-mobile-axis="Origine extérieure · Sujet souverain" style="--q-color: var(--blue); --q-bg: var(--blue-bg); --q-text: var(--blue-text);"></div>
+        <div id="quad-q4" class="quadrant" data-mobile-axis="Origine immanente · Sujet souverain" style="--q-color: var(--orange-deep); --q-bg: var(--orange-bg); --q-text: var(--orange-text);"></div>
+      </div>
+
+      <!-- Interactive Detail Panel -->
+      <div id="matrixDetail" class="detail-panel"></div>
+
+      <!-- Nuance Callout -->
+      <div class="nuance-box">
+        <strong>Nuance de dissertation (⇄) :</strong> <strong>Paul Valéry</strong> (entre oubli de soi et lucidité poïétique) et <strong>Virginia Woolf</strong> (entre conditions matérielles/travail formel et incandescence impersonnelle) se situent à la charnière de deux postures — un levier idéal pour dépasser les oppositions binaires.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ========================================================================
+       DATA: GRAPHIQUE 1 (5 BRANCHES, 15 NOTIONS)
+       ======================================================================== */
+    const mindmapData = [
+      {
+        id: 'b1',
+        title: '1. Définitions & Histoire du créateur',
+        subtitle: "De l'étymologie du secret (arca) au sacre moderne du génie",
+        color: '#3b82f6',
+        bg: '#eff6ff',
+        text: '#1d4ed8',
+        cards: [
+          {
+            title: 'Étymologie & 3 écueils',
+            bullets: ['arca (coffre, secret)', 'ex nihilo ≠ création humaine', 'banalisation / négation / idéalisme'],
+            reperes: 'Théologie, Mythe de Prométhée',
+            works: ['platon', 'zola', 'woolf']
+          },
+          {
+            title: 'Antiquité & Renaissance',
+            bullets: ['poièsis / technè', 'cuillère ≠ imitation de la nature', 'homme modeleur de soi', 'furor poétique'],
+            reperes: 'Platon, Nicolas de Cues, Pic de la Mirandole, Panofsky, Ronsard',
+            works: ['platon']
+          },
+          {
+            title: 'Sacre moderne & Génie',
+            bullets: ["don naturel → règles à l'art", "sacre de l'écrivain", 'régime de singularité / vocation', "défi contemporain : l'IA"],
+            reperes: 'Kant (§46/§49), Bénichou, Heinich, Klee & Kandinsky',
+            works: ['zola', 'woolf']
+          }
+        ]
+      },
+      {
+        id: 'b2',
+        title: '2. Inspiration vs Travail & Matière',
+        subtitle: 'Tension entre possession divine, labeur lucide et appui matériel',
+        color: '#f59e0b',
+        bg: '#fffbeb',
+        text: '#b45309',
+        cards: [
+          {
+            title: "Mythe de l'inspiration",
+            bullets: ['aimant & anneaux de fer', 'en-theos (hors de raison)', 'extase créatrice', 'inventer ≠ règles'],
+            reperes: 'Platon (Ion), Zweig, Jankélévitch',
+            works: ['platon']
+          },
+          {
+            title: 'Démystification par le labeur',
+            bullets: ['se dégriser → choisir / recombiner', 'trier, rejeter, remanier', 'arts ménagers & effacement', 'calcul poétique'],
+            reperes: 'Valéry, Nietzsche (§145/§155), Céline, Poe, Strigelius',
+            works: ['zola']
+          },
+          {
+            title: "Dialectique d'Alain",
+            bullets: ['ordre matériel → appui', 'fantaisie ≠ psittacisme', 'sans fantaisie → répétition', 'tension féconde'],
+            reperes: 'Alain (Système des Beaux-Arts)',
+            works: ['platon', 'zola', 'woolf']
+          }
+        ]
+      },
+      {
+        id: 'b3',
+        title: '3. Création, Réel & Vérité',
+        subtitle: "L'art est-il copie illusoire ou dévoilement d'un réel inédit ?",
+        color: '#14b8a6',
+        bg: '#f0fdfa',
+        text: '#0f766e',
+        cards: [
+          {
+            title: 'Critique de la mimèsis',
+            bullets: ['3 lits (Dieu → artisan → peintre)', 'eidôlon / phantasma', '3e rang de la vérité', 'illusion & passions'],
+            reperes: 'Platon (République X)',
+            works: ['platon']
+          },
+          {
+            title: 'Parole première & Phénoménologie',
+            bullets: ['doute perceptif (Cézanne)', 'créer des possibles', 'parole & deuil'],
+            reperes: 'Merleau-Ponty, Bergson, Roubaud',
+            works: ['zola']
+          },
+          {
+            title: 'Transfiguration subjective',
+            bullets: ['bleu de Claude (Plein air)', 'physiologie (Sandoz)', 'fiction > faits', 'réel = interprétation'],
+            reperes: 'Zola, Woolf, Nietzsche',
+            works: ['zola', 'woolf']
+          }
+        ]
+      },
+      {
+        id: 'b4',
+        title: "4. Le « Moi » & la Mort de l'auteur",
+        subtitle: "De la critique biographique à l'effacement de l'auteur et la co-création",
+        color: '#a855f7',
+        bg: '#faf5ff',
+        text: '#7e22ce',
+        cards: [
+          {
+            title: 'Critique du biographisme',
+            bullets: ['beuvisme (vie → œuvre)', 'Freud : causalité ≠ intuition', 'hérédité & déterminisme'],
+            reperes: 'Sainte-Beuve, Freud, Merleau-Ponty',
+            works: ['zola']
+          },
+          {
+            title: 'Dédoublement créateur',
+            bullets: ['moi social ≠ moi profond', 'double génitif', 'mémoire involontaire'],
+            reperes: 'Proust (Contre Sainte-Beuve)',
+            works: ['woolf']
+          },
+          {
+            title: 'Effacement & Co-création',
+            bullets: ['auteur = personne', 'langage & intertextualité', "mort de l'Auteur → lecteur", 'œuvre ouverte'],
+            reperes: 'Valéry, Barthes, Foucault / Beckett, Calvino, Eco, Bakhtine / Kristeva',
+            works: ['platon', 'woolf']
+          }
+        ]
+      },
+      {
+        id: 'b5',
+        title: '5. Conditions matérielles, sociales & éthiques',
+        subtitle: "Moyens concrets, marché de l'art et posture mentale de l'artiste",
+        color: '#db2777',
+        bg: '#fdf2f8',
+        text: '#be185d',
+        cards: [
+          {
+            title: 'Matérialité & Indépendance',
+            bullets: ['500 £ + lieu à soi', 'Judith Shakespeare', 'Aphra Behn · Quiller-Couch', 'misère de Mahoudeau'],
+            reperes: 'Woolf, Quiller-Couch, Zola',
+            works: ['woolf', 'zola']
+          },
+          {
+            title: 'Marché & Institutions',
+            bullets: ['vénalité ≠ autonomie', 'profession vs vocation', 'Naudet & Fagerolles', 'Salon officiel'],
+            reperes: 'Rousseau, Flaubert, Heinich, Zola',
+            works: ['zola', 'platon']
+          },
+          {
+            title: 'Posture mentale & Forme',
+            bullets: ['colère & ego (Mr A)', "phrase d'homme ≠ Austen / Carmichael", 'esprit androgyne', 'incandescence'],
+            reperes: 'Woolf, Coleridge, Shakespeare',
+            works: ['woolf']
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       DATA: GRAPHIQUE 2 (FRISE HISTORIQUE - 6 ÉTAPES)
+       ======================================================================== */
+    const timelineData = [
+      {
+        era: 'Antiquité grecque',
+        eraSub: '',
+        category: 'avant',
+        color: '#94a3b8',
+        pillBg: '#f1f5f9',
+        pillText: '#334155',
+        title: 'Artisan (technè / poiesis) ou Inspiré (en-theos)',
+        accent: null,
+        tags: ['Original = Premier (Idées)', 'Ni nouveauté radicale', 'Ni créateur'],
+        thinkers: 'Platon (Ion, République X) · Homère'
+      },
+      {
+        era: 'Moyen Âge',
+        eraSub: 'Judéo-christianisme',
+        category: 'avant',
+        color: '#94a3b8',
+        pillBg: '#f1f5f9',
+        pillText: '#334155',
+        title: 'Modèle théologique exclusif',
+        accent: null,
+        tags: ['Créateur = Dieu seul (ex nihilo)', 'Homme = créature'],
+        thinkers: ''
+      },
+      {
+        era: 'Renaissance',
+        eraSub: 'XVe–XVIe s.',
+        category: 'sacralisation',
+        color: '#3b82f6',
+        pillBg: '#eff6ff',
+        pillText: '#1d4ed8',
+        title: "Émergence progressive de l'artiste / auteur",
+        accent: null,
+        tags: ['Transfert des pouvoirs divins', 'Continuité de la fureur (furor)', 'Cuillère sans modèle naturel'],
+        thinkers: 'Panofsky · Nicolas de Cues · Pic de la Mirandole · Ronsard'
+      },
+      {
+        era: 'XVIIIe–XIXe s.',
+        eraSub: 'Lumières & Romantisme',
+        category: 'sacralisation',
+        color: '#3b82f6',
+        pillBg: '#eff6ff',
+        pillText: '#1d4ed8',
+        title: "Sacre de l'écrivain & Régime de singularité",
+        accent: { text: '▲ Sommet de la sacralisation', cls: 'blue' },
+        tags: ['Génie donnant ses règles (originalité, exemplarité, mystère)', 'Passage profession → vocation'],
+        thinkers: 'Kant (§46, §49) · Bénichou · Heinich · Rousseau · Flaubert · Zola (critique du romantisme)'
+      },
+      {
+        era: 'XXe siècle',
+        eraSub: 'Crise & Démystification',
+        category: 'deconstruction',
+        color: '#f97316',
+        pillBg: '#fff7ed',
+        pillText: '#c2410c',
+        nodeSymbol: '↓',
+        title: "Travailleur, sujet dédoublé ou « mort de l'auteur »",
+        accent: { text: '↓ Inversion critique', cls: 'orange' },
+        tags: ['Critique du génie (labeur, ordre matériel, conditions sociales)', 'Parole première & moi profond', 'Langage / lecteur', 'Retour du divin (Klee, Kandinsky)'],
+        thinkers: 'Valéry · Nietzsche · Alain · Céline · Woolf · Merleau-Ponty · Proust · Barthes · Foucault · Calvino'
+      },
+      {
+        era: "Aujourd'hui",
+        eraSub: 'XXIe s.',
+        category: 'deconstruction',
+        color: '#a855f7',
+        pillBg: '#faf5ff',
+        pillText: '#7e22ce',
+        title: 'Création sans sujet humain ?',
+        accent: null,
+        tags: ["Nouvel enjeu de l'auctorialité", 'Intelligence artificielle (IA)'],
+        thinkers: ''
+      }
+    ];
+
+    /* ========================================================================
+       DATA: GRAPHIQUE 3 (MATRICE 2x2 - 4 QUADRANTS, 18 PENSEURS)
+       ======================================================================== */
+    const quadrantsMeta = {
+      q1: {
+        title: 'Le passeur dépossédé',
+        desc: 'Un souffle divin ou une structure langagière traverse le créateur',
+        color: '#a855f7'
+      },
+      q2: {
+        title: 'Le processus qui déborde le moi',
+        desc: "L'œuvre en train de se faire décentre et dépasse le moi social",
+        color: '#14b8a6'
+      },
+      q3: {
+        title: "L'élu ou le médiateur singulier",
+        desc: 'Un don naturel ou sacré fonde la singularité souveraine du génie',
+        color: '#3b82f6'
+      },
+      q4: {
+        title: "L'artisan lucide & la tension créatrice",
+        desc: "Le labeur, les conditions matérielles et le choix forgent l'œuvre",
+        color: '#f97316'
+      }
+    };
+
+    const matrixThinkers = [
+      // Q1
+      {
+        id: 'platon-ion',
+        quad: 'q1',
+        name: 'Platon',
+        sub: 'Ion',
+        programme: true,
+        charniere: false,
+        detail: "Dans Ion, le poète ne crée pas par savoir-faire (technè) mais par souffle divin : relié au dieu comme les anneaux de fer à la pierre d'Héraclée (l'aimant), il est « chose légère, ailée, sacrée » (534b) et simple « interprète des dieux ».",
+        opposeId: 'valery-poietique',
+        opposeLabel: 'Paul Valéry (Poïétique, se dégriser)',
+        opposeReason: "pour opposer l'enthousiasme passif à la lucidité critique du choix poïétique."
+      },
+      {
+        id: 'zweig',
+        quad: 'q1',
+        name: 'Stefan Zweig',
+        sub: 'Extase',
+        programme: false,
+        charniere: false,
+        detail: "Dans Le Mystère de la création artistique, Zweig décrit l'acte créateur comme une extase mystérieuse, un moment d'arrachement à soi-même qui échappe à toute explication rationnelle.",
+        opposeId: 'nietzsche',
+        opposeLabel: 'F. Nietzsche (Humain, trop humain §155)',
+        opposeReason: "pour confronter la fascination du mystère extatique à la démystification du génie par le labeur."
+      },
+      {
+        id: 'barthes',
+        quad: 'q1',
+        name: 'Roland Barthes',
+        sub: 'Langage',
+        programme: false,
+        charniere: false,
+        detail: "Avec « La Mort de l'auteur » (1967), Barthes retire à l'individu la paternité souveraine du texte : c'est le langage qui parle, et l'écriture est un tissage intertextuel dont le sens s'achève dans la naissance du lecteur.",
+        opposeId: 'kant',
+        opposeLabel: 'Emmanuel Kant (CFJ, §46 / §49)',
+        opposeReason: "pour opposer la disparition structurale de l'auteur à l'originalité souveraine du génie."
+      },
+      {
+        id: 'foucault',
+        quad: 'q1',
+        name: 'Foucault / Beckett',
+        sub: '« Qu’importe qui parle »',
+        programme: false,
+        charniere: false,
+        detail: "En reprenant la formule de Beckett (« Qu'importe qui parle »), Foucault montre que l'auteur n'est pas une origine psychologique mais une fonction discursive qui organise les textes.",
+        opposeId: 'romantisme',
+        opposeLabel: 'Romantisme / Bénichou (Sacre de l’écrivain)',
+        opposeReason: "pour mesurer le renversement historique entre le sacre du moi créateur et son effacement contemporain."
+      },
+      {
+        id: 'calvino',
+        quad: 'q1',
+        name: 'Italo Calvino',
+        sub: 'Sujet fantomatique',
+        programme: false,
+        charniere: false,
+        detail: "Calvino qualifie le créateur de sujet « fantomatique » : loin d'être un maître tout-puissant, l'écrivain s'efface derrière les combinatoires du langage et des récits qui le traversent.",
+        opposeId: 'claude',
+        opposeLabel: 'Claude Lantier (L’Œuvre - prométhéen)',
+        opposeReason: "pour contraster l'effacement ironique du sujet avec l'orgueil démiurgique du peintre zolien."
+      },
+      // Q2
+      {
+        id: 'valery-oubli',
+        quad: 'q2',
+        name: 'Paul Valéry',
+        sub: '« L’auteur n’est personne » ⇄',
+        programme: false,
+        charniere: true,
+        detail: "Paradoxalement, le théoricien du travail lucide écrit aussi « Pourvu que je m'oublie, — je crée ! » : le processus créateur finit par dépasser l'individu empirique, qui n'est plus réductible à son état civil.",
+        opposeId: 'valery-poietique',
+        opposeLabel: 'Paul Valéry (Poïétique, se dégriser)',
+        opposeReason: "pour montrer la double face de Valéry : décentrement de soi et contrôle rigoureux du matériau."
+      },
+      {
+        id: 'proust',
+        quad: 'q2',
+        name: 'Marcel Proust',
+        sub: 'Moi profond',
+        programme: false,
+        charniere: false,
+        detail: "Dans Contre Sainte-Beuve, Proust distingue le « moi social » (habitudes, mondanités) du « moi profond » révélé par la mémoire involontaire : créer, c'est se recréer soi-même (double génitif de la création du moi).",
+        opposeId: 'sandoz',
+        opposeLabel: 'Sandoz (L’Œuvre - travail)',
+        opposeReason: "pour comparer l'exploration intérieure de la mémoire involontaire à la méthode naturaliste et physiologique."
+      },
+      {
+        id: 'merleau',
+        quad: 'q2',
+        name: 'M. Merleau-Ponty',
+        sub: 'Cézanne',
+        programme: false,
+        charniere: false,
+        detail: "Dans Le Doute de Cézanne, l'artiste n'est « pas au centre de lui-même » : sa vie ne trouve son équilibre que dans l'œuvre future. Par la « parole première », il crée des possibles et rend visible ce que l'habitude cachait.",
+        opposeId: 'alain',
+        opposeLabel: 'Alain (Ordre matériel)',
+        opposeReason: "pour nuancer la maîtrise artisanale par l'inquiétude phénoménologique d'une œuvre qui oriente toute une vie."
+      },
+      // Q3
+      {
+        id: 'romantisme',
+        quad: 'q3',
+        name: 'Romantisme / Bénichou',
+        sub: 'Sacre de l’écrivain',
+        programme: false,
+        charniere: false,
+        detail: "Paul Bénichou analyse le « sacre de l'écrivain » (1750–1850) : l'artiste devient un prophète laïc doté d'une vocation quasi religieuse, exigeant singularité et autonomie face aux valeurs marchandes.",
+        opposeId: 'celine',
+        opposeLabel: 'L.-F. Céline (Labeur d’ouvrier)',
+        opposeReason: "pour opposer la sacralisation romantique du poète à la démystification de l'écriture comme « arts ménagers »."
+      },
+      {
+        id: 'kant',
+        quad: 'q3',
+        name: 'Emmanuel Kant',
+        sub: 'CFJ, §46 / §49',
+        programme: false,
+        charniere: false,
+        detail: "Le génie est le don naturel par lequel la nature donne ses règles à l'art : il ne suit pas de recettes, fait école par exemplarité, met en échec l'explication rationnelle et éveille chez autrui sa propre originalité.",
+        opposeId: 'nietzsche',
+        opposeLabel: 'F. Nietzsche (Humain, trop humain §155)',
+        opposeReason: "pour opposer le don naturel inimitable à l'éthique du travail acharné et de la sélection."
+      },
+      {
+        id: 'klee',
+        quad: 'q3',
+        name: 'Klee & Kandinsky',
+        sub: 'Participation au divin',
+        programme: false,
+        charniere: false,
+        detail: "Au XXe siècle, Klee et Kandinsky réactivent une dimension spirituelle de l'art : loin de copier le visible, l'artiste rend visible une réalité supérieure et participe à une harmonie cosmique ou divine.",
+        opposeId: 'woolf',
+        opposeLabel: 'Virginia Woolf (Un lieu à soi)',
+        opposeReason: "pour confronter cette spiritualité abstraite à l'ancrage matériel et social (500 £ et une chambre à soi)."
+      },
+      {
+        id: 'claude',
+        quad: 'q3',
+        name: 'Claude Lantier',
+        sub: 'L’Œuvre (prométhéen)',
+        programme: true,
+        charniere: false,
+        detail: "Dans L'Œuvre de Zola, Claude incarne la démesure romantique : obsédé par une vision idéale (« barre en travers du crâne »), il s'enferme dans son atelier et finit par détruire ses toiles puis sa propre vie.",
+        opposeId: 'sandoz',
+        opposeLabel: 'Sandoz (L’Œuvre - travail)',
+        opposeReason: "pour opposer l'impuissance tragique de l'idéalisme pur à la fécondité régulière du travail quotidien."
+      },
+      // Q4
+      {
+        id: 'alain',
+        quad: 'q4',
+        name: 'Alain',
+        sub: 'Ordre matériel',
+        programme: false,
+        charniere: false,
+        detail: "Dans le Système des Beaux-Arts, l'idée ne précède pas l'exécution : c'est l'appui inflexible de la matière (mots, sons, couleurs) qui libère l'artiste, alors que la pure fantaisie mène à la répétition mécanique.",
+        opposeId: 'platon-ion',
+        opposeLabel: 'Platon (Ion)',
+        opposeReason: "pour opposer la liberté conquise par la contrainte matérielle à la dépossession inspirée."
+      },
+      {
+        id: 'valery-poietique',
+        quad: 'q4',
+        name: 'Paul Valéry',
+        sub: 'Poïétique, se dégriser ⇄',
+        programme: false,
+        charniere: true,
+        detail: "L'inspiration est un mythe rétrospectif du lecteur. Créer exige de « se dégriser », de rejeter « l'algue folle du cerveau » et de recombiner des modèles avec rigueur : le vrai créateur est un inspirant, non un inspiré.",
+        opposeId: 'platon-ion',
+        opposeLabel: 'Platon (Ion)',
+        opposeReason: "pour opposer le calcul poïétique et le choix lucide au délire divin du rhapsode."
+      },
+      {
+        id: 'nietzsche',
+        quad: 'q4',
+        name: 'F. Nietzsche',
+        sub: 'Humain, trop humain §155',
+        programme: false,
+        charniere: false,
+        detail: "L'admiration pour le génie vient de notre ignorance de la genèse de l'œuvre : « Tous les grands hommes étaient de grands travailleurs, infatigables quand il s'agissait d'inventer, mais aussi de rejeter, de trier, de remanier. »",
+        opposeId: 'kant',
+        opposeLabel: 'Emmanuel Kant (CFJ, §46 / §49)',
+        opposeReason: "pour démystifier le « miracle » du don naturel en dévoilant l'atelier du travailleur."
+      },
+      {
+        id: 'celine',
+        quad: 'q4',
+        name: 'L.-F. Céline',
+        sub: 'Labeur d’ouvrier',
+        programme: false,
+        charniere: false,
+        detail: "Céline fait descendre l'art de son piédestal en comparant l'écriture aux « arts ménagers » : un labeur d'ouvrier fait de nettoyage, de reprise et de transformation du matériau le plus cru.",
+        opposeId: 'romantisme',
+        opposeLabel: 'Romantisme / Bénichou (Sacre de l’écrivain)',
+        opposeReason: "pour faire tomber la posture sacralisée de l'écrivain prophète au rang de l'artisanat quotidien."
+      },
+      {
+        id: 'sandoz',
+        quad: 'q4',
+        name: 'Sandoz',
+        sub: 'L’Œuvre (travail)',
+        programme: true,
+        charniere: false,
+        detail: "Alter ego de Zola, Sandoz défend une physiologie de l'art (« produit du corps entier ») et un acharnement quotidien à sa table de travail, seul rempart contre les fantasmagories destructrices — même si ce labeur le ronge.",
+        opposeId: 'claude',
+        opposeLabel: 'Claude Lantier (L’Œuvre - prométhéen)',
+        opposeReason: "pour illustrer au sein même de L'Œuvre le contraste entre discipline constructive et fièvre stérile."
+      },
+      {
+        id: 'woolf',
+        quad: 'q4',
+        name: 'Virginia Woolf',
+        sub: 'Un lieu à soi ⇄',
+        programme: true,
+        charniere: true,
+        detail: "Woolf lie indissociablement conditions matérielles (500 £ et un lieu à soi), travail formel de la langue (briser la « phrase d'homme ») et posture mentale : dépasser la colère et l'ego pour atteindre l'incandescence androgyne.",
+        opposeId: 'platon-ion',
+        opposeLabel: 'Platon (Ion)',
+        opposeReason: "pour opposer l'incandescence lucide et matériellement ancrée au mythe d'un souffle qui tomberait du ciel."
+      }
+    ];
+
+    /* ========================================================================
+       RENDER & INTERACTIVITY: GRAPHIQUE 1 (MINDMAP)
+       ======================================================================== */
+    const branchesContainer = document.getElementById('branchesContainer');
+    const mindmapCounter = document.getElementById('mindmapCounter');
+    const toggleAllBtn = document.getElementById('toggleAllBranches');
+    let currentWorkFilter = 'all';
+    let allCollapsed = false;
+
+    function renderMindmap() {
+      branchesContainer.innerHTML = mindmapData.map(branch => {
+        const cardsHtml = branch.cards.map(card => {
+          const badgesHtml = card.works.map(w => {
+            const label = w.charAt(0).toUpperCase() + w.slice(1);
+            return `<span class="work-badge ${w}">${label}</span>`;
+          }).join('');
+
+          const bulletsHtml = card.bullets.map(b => `<li>${b}</li>`).join('');
+          return `
+            <article class="notion-card searchable-item" data-works="${card.works.join(',')}">
+              <div>
+                <h3 class="notion-title">${card.title}</h3>
+                <ul class="notion-bullets">${bulletsHtml}</ul>
+              </div>
+              <div class="notion-footer">
+                <div class="reperes"><strong>Repères :</strong> ${card.reperes}</div>
+                <div class="work-badges">${badgesHtml}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="branch" id="${branch.id}" style="--branch-color: ${branch.color}; --branch-bg: ${branch.bg}; --branch-text: ${branch.text};">
+            <span class="branch-dot"></span>
+            <div class="branch-box">
+              <button class="branch-header" type="button" aria-expanded="true">
+                <div>
+                  <div class="branch-title-row">
+                    <span class="branch-title">${branch.title}</span>
+                    <span class="branch-badge">3 notions</span>
+                  </div>
+                  <div class="branch-subtitle">${branch.subtitle}</div>
+                </div>
+                <span class="branch-collapse-icon">−</span>
+              </button>
+              <div class="branch-cards">${cardsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach collapse handlers
+      document.querySelectorAll('.branch-header').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const branchEl = btn.closest('.branch');
+          const isCollapsed = branchEl.classList.toggle('collapsed');
+          btn.setAttribute('aria-expanded', String(!isCollapsed));
+          btn.querySelector('.branch-collapse-icon').textContent = isCollapsed ? '+' : '−';
+          syncToggleAllButton();
+        });
+      });
+    }
+
+    function applyWorkFilter(work) {
+      currentWorkFilter = work;
+      let matchingCards = 0;
+      const activeBranches = new Set();
+
+      document.querySelectorAll('.notion-card').forEach(card => {
+        const works = card.dataset.works.split(',');
+        const branchId = card.closest('.branch').id;
+        if (work === 'all') {
+          card.classList.remove('dimmed', 'highlighted');
+          matchingCards++;
+          activeBranches.add(branchId);
+        } else if (works.includes(work)) {
+          card.classList.remove('dimmed');
+          card.classList.add('highlighted');
+          matchingCards++;
+          activeBranches.add(branchId);
+        } else {
+          card.classList.add('dimmed');
+          card.classList.remove('highlighted');
+        }
+      });
+
+      mindmapCounter.textContent = `${activeBranches.size} branche${activeBranches.size > 1 ? 's' : ''} · ${matchingCards} notion${matchingCards > 1 ? 's' : ''}`;
+    }
+
+    function syncToggleAllButton() {
+      const branches = Array.from(document.querySelectorAll('.branch'));
+      allCollapsed = branches.every(b => b.classList.contains('collapsed'));
+      toggleAllBtn.textContent = allCollapsed ? 'Tout déplier' : 'Tout replier';
+    }
+
+    toggleAllBtn.addEventListener('click', () => {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll('.branch').forEach(b => {
+        b.classList.toggle('collapsed', allCollapsed);
+        const btn = b.querySelector('.branch-header');
+        btn.setAttribute('aria-expanded', String(!allCollapsed));
+        btn.querySelector('.branch-collapse-icon').textContent = allCollapsed ? '+' : '−';
+      });
+      toggleAllBtn.textContent = allCollapsed ? 'Tout déplier' : 'Tout replier';
+    });
+
+    document.querySelectorAll('[data-work]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-work]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyWorkFilter(btn.dataset.work);
+      });
+    });
+
+    /* ========================================================================
+       RENDER & INTERACTIVITY: GRAPHIQUE 2 (TIMELINE)
+       ======================================================================== */
+    const timelineContainer = document.getElementById('timelineContainer');
+
+    function renderTimeline() {
+      timelineContainer.innerHTML = timelineData.map(step => {
+        const tagsHtml = step.tags.map(t => `<span class="step-tag">${t}</span>`).join('');
+        const accentHtml = step.accent
+          ? `<span class="accent-badge ${step.accent.cls}">${step.accent.text}</span>`
+          : '';
+        const thinkersHtml = step.thinkers
+          ? `<div class="step-thinkers"><strong>PENSEURS</strong>${step.thinkers}</div>`
+          : '';
+        const nodeClass = step.nodeSymbol ? 'axis-node filled' : 'axis-node';
+
+        return `
+          <div class="timeline-step searchable-item" data-category="${step.category}" style="--step-color: ${step.color};">
+            <div class="era-col">
+              <span class="era-pill" style="background: ${step.pillBg}; color: ${step.pillText};">${step.era}</span>
+              ${step.eraSub ? `<span class="era-sub">${step.eraSub}</span>` : ''}
+            </div>
+            <div class="axis-col">
+              <span class="${nodeClass}">${step.nodeSymbol || ''}</span>
+            </div>
+            <div class="step-card">
+              <div class="step-card-top">
+                <h3 class="step-title">${step.title}</h3>
+                ${accentHtml}
+              </div>
+              <div class="step-tags">${tagsHtml}</div>
+              ${thinkersHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-era-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-era-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.eraFilter;
+        document.querySelectorAll('.timeline-step').forEach(step => {
+          const match = filter === 'all' || step.dataset.category === filter;
+          step.classList.toggle('hidden-step', !match);
+        });
+      });
+    });
+
+    /* ========================================================================
+       RENDER & INTERACTIVITY: GRAPHIQUE 3 (MATRIX 2x2)
+       ======================================================================== */
+    const matrixDetail = document.getElementById('matrixDetail');
+    let selectedThinkerId = 'platon-ion';
+
+    function renderMatrix() {
+      Object.keys(quadrantsMeta).forEach(qKey => {
+        const meta = quadrantsMeta[qKey];
+        const quadEl = document.getElementById(`quad-${qKey}`);
+        const thinkers = matrixThinkers.filter(t => t.quad === qKey);
+
+        const pillsHtml = thinkers.map(t => `
+          <button
+            type="button"
+            class="thinker-pill searchable-item ${t.programme ? 'programme' : ''} ${t.id === selectedThinkerId ? 'selected' : ''}"
+            data-thinker-id="${t.id}"
+          >
+            <strong>${t.name}</strong>
+            <span class="sub">${t.sub}</span>
+          </button>
+        `).join('');
+
+        quadEl.innerHTML = `
+          <div class="quadrant-title">
+            <span class="dot" style="background: ${meta.color};"></span>
+            <span>${meta.title}</span>
+          </div>
+          <div class="quadrant-desc">${meta.desc}</div>
+          <div class="thinker-pills">${pillsHtml}</div>
+        `;
+      });
+
+      document.querySelectorAll('.thinker-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          selectThinker(pill.dataset.thinkerId, false);
+        });
+      });
+
+      updateDetailPanel();
+    }
+
+    function selectThinker(id, shouldPulse = false) {
+      selectedThinkerId = id;
+      document.querySelectorAll('.thinker-pill').forEach(pill => {
+        const isTarget = pill.dataset.thinkerId === id;
+        pill.classList.toggle('selected', isTarget);
+        pill.classList.remove('pulse');
+        if (isTarget && shouldPulse) {
+          void pill.offsetWidth; // trigger reflow for animation restart
+          pill.classList.add('pulse');
+        }
+      });
+      updateDetailPanel();
+    }
+
+    function updateDetailPanel() {
+      const t = matrixThinkers.find(item => item.id === selectedThinkerId);
+      if (!t) return;
+      const meta = quadrantsMeta[t.quad];
+      matrixDetail.style.borderLeftColor = meta.color;
+
+      matrixDetail.innerHTML = `
+        <div class="detail-header">
+          <span class="detail-name">${t.name} (${t.sub.replace(' ⇄', '')})</span>
+          <span class="detail-badge">${meta.title}</span>
+          ${t.programme ? '<span class="detail-badge prog">Œuvre au programme</span>' : ''}
+          ${t.charniere ? '<span class="detail-badge">⇄ Posture charnière</span>' : ''}
+        </div>
+        <p class="detail-text">${t.detail}</p>
+        <div class="dialectic-box">
+          <span class="dialectic-label">TRANSITION DIALECTIQUE :</span>
+          <button type="button" class="dialectic-btn" data-jump-id="${t.opposeId}">
+            ⇄ Opposer à ${t.opposeLabel}
+          </button>
+          <span class="dialectic-reason">${t.opposeReason}</span>
+        </div>
+      `;
+
+      const jumpBtn = matrixDetail.querySelector('.dialectic-btn');
+      jumpBtn.addEventListener('click', () => {
+        selectThinker(jumpBtn.dataset.jumpId, true);
+      });
+    }
+
+    /* ========================================================================
+       TOP NAVIGATION TABS & QUICK SEARCH
+       ======================================================================== */
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.chart-section');
+
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        navTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const view = tab.dataset.view;
+
+        sections.forEach(sec => {
+          const show = view === 'all' || sec.dataset.section === view;
+          sec.classList.toggle('hidden', !show);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    const searchInput = document.getElementById('quickSearch');
+    const clearSearch = document.getElementById('clearSearch');
+
+    function runSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearSearch.classList.toggle('visible', q.length > 0);
+
+      const items = document.querySelectorAll('.searchable-item');
+      if (!q) {
+        items.forEach(el => el.classList.remove('search-hit', 'search-dim'));
+        return;
+      }
+
+      // Ensure branches are expanded during search so matches are visible
+      document.querySelectorAll('.branch.collapsed').forEach(b => {
+        b.classList.remove('collapsed');
+        const btn = b.querySelector('.branch-header');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('.branch-collapse-icon').textContent = '−';
+      });
+      syncToggleAllButton();
+
+      items.forEach(el => {
+        const text = el.textContent.toLowerCase();
+        if (text.includes(q)) {
+          el.classList.add('search-hit');
+          el.classList.remove('search-dim');
+        } else {
+          el.classList.remove('search-hit');
+          el.classList.add('search-dim');
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', runSearch);
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      runSearch();
+      searchInput.focus();
+    });
+
+    /* ========================================================================
+       INITIALIZATION
+       ======================================================================== */
+    renderMindmap();
+    renderTimeline();
+    renderMatrix();
+  </script>
+</body>
+</html>
