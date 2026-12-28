@@ -1,0 +1,282 @@
+{
+  "_doc": {
+    "description": "Architecture conceptuelle en 5 pôles (15 notions) pour la vue « Carte mentale ».",
+    "format": "Les champs title acceptent **texte en gras** (rendu sécurisé sans HTML brut).",
+    "works_autorises": [
+      "platon",
+      "zola",
+      "woolf"
+    ],
+    "validation": "Exécutez `python scripts/validate_content.py` après modification."
+  },
+  "title": "Architecture complète du programme sur **Les arcanes de la création** en cinq pôles conceptuels",
+  "centralNode": {
+    "kicker": "NŒUD CENTRAL · PROGRAMME CPGE MP",
+    "title": "Les arcanes de la création : comprendre le secret sans le détruire"
+  },
+  "filters": {
+    "label": "Filtrer par œuvre :"
+  },
+  "branches": [
+    {
+      "id": "b1",
+      "title": "1. Définitions & Histoire du créateur",
+      "subtitle": "De l'étymologie du secret (arca) au sacre moderne du génie",
+      "color": {
+        "main": "#3b82f6",
+        "bg": "#eff6ff",
+        "text": "#1d4ed8"
+      },
+      "cards": [
+        {
+          "title": "Étymologie & 3 écueils",
+          "bullets": [
+            "arca (coffre, secret)",
+            "ex nihilo ≠ création humaine",
+            "banalisation / négation / idéalisme"
+          ],
+          "reperes": "Théologie, Mythe de Prométhée",
+          "works": [
+            "platon",
+            "zola",
+            "woolf"
+          ]
+        },
+        {
+          "title": "Antiquité & Renaissance",
+          "bullets": [
+            "poièsis / technè",
+            "cuillère ≠ imitation de la nature",
+            "homme modeleur de soi",
+            "furor poétique"
+          ],
+          "reperes": "Platon, Nicolas de Cues, Pic de la Mirandole, Panofsky, Ronsard",
+          "works": [
+            "platon"
+          ]
+        },
+        {
+          "title": "Sacre moderne & Génie",
+          "bullets": [
+            "don naturel → règles à l'art",
+            "sacre de l'écrivain",
+            "régime de singularité / vocation",
+            "défi contemporain : l'IA"
+          ],
+          "reperes": "Kant (§46/§49), Bénichou, Heinich, Klee & Kandinsky",
+          "works": [
+            "zola",
+            "woolf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "2. Inspiration vs Travail & Matière",
+      "subtitle": "Tension entre possession divine, labeur lucide et appui matériel",
+      "color": {
+        "main": "#f59e0b",
+        "bg": "#fffbeb",
+        "text": "#b45309"
+      },
+      "cards": [
+        {
+          "title": "Mythe de l'inspiration",
+          "bullets": [
+            "aimant & anneaux de fer",
+            "en-theos (hors de raison)",
+            "extase créatrice",
+            "inventer ≠ règles"
+          ],
+          "reperes": "Platon (Ion), Zweig, Jankélévitch",
+          "works": [
+            "platon"
+          ]
+        },
+        {
+          "title": "Démystification par le labeur",
+          "bullets": [
+            "se dégriser → choisir / recombiner",
+            "trier, rejeter, remanier",
+            "arts ménagers & effacement",
+            "calcul poétique"
+          ],
+          "reperes": "Valéry, Nietzsche (§145/§155), Céline, Poe, Strigelius",
+          "works": [
+            "zola"
+          ]
+        },
+        {
+          "title": "Dialectique d'Alain",
+          "bullets": [
+            "ordre matériel → appui",
+            "fantaisie ≠ psittacisme",
+            "sans fantaisie → répétition",
+            "tension féconde"
+          ],
+          "reperes": "Alain (Système des Beaux-Arts)",
+          "works": [
+            "platon",
+            "zola",
+            "woolf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "3. Création, Réel & Vérité",
+      "subtitle": "L'art est-il copie illusoire ou dévoilement d'un réel inédit ?",
+      "color": {
+        "main": "#14b8a6",
+        "bg": "#f0fdfa",
+        "text": "#0f766e"
+      },
+      "cards": [
+        {
+          "title": "Critique de la mimèsis",
+          "bullets": [
+            "3 lits (Dieu → artisan → peintre)",
+            "eidôlon / phantasma",
+            "3e rang de la vérité",
+            "illusion & passions"
+          ],
+          "reperes": "Platon (République X)",
+          "works": [
+            "platon"
+          ]
+        },
+        {
+          "title": "Parole première & Phénoménologie",
+          "bullets": [
+            "doute perceptif (Cézanne)",
+            "créer des possibles",
+            "parole & deuil"
+          ],
+          "reperes": "Merleau-Ponty, Bergson, Roubaud",
+          "works": [
+            "zola"
+          ]
+        },
+        {
+          "title": "Transfiguration subjective",
+          "bullets": [
+            "bleu de Claude (Plein air)",
+            "physiologie (Sandoz)",
+            "fiction > faits",
+            "réel = interprétation"
+          ],
+          "reperes": "Zola, Woolf, Nietzsche",
+          "works": [
+            "zola",
+            "woolf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "4. Le « Moi » & la Mort de l'auteur",
+      "subtitle": "De la critique biographique à l'effacement de l'auteur et la co-création",
+      "color": {
+        "main": "#a855f7",
+        "bg": "#faf5ff",
+        "text": "#7e22ce"
+      },
+      "cards": [
+        {
+          "title": "Critique du biographisme",
+          "bullets": [
+            "beuvisme (vie → œuvre)",
+            "Freud : causalité ≠ intuition",
+            "hérédité & déterminisme"
+          ],
+          "reperes": "Sainte-Beuve, Freud, Merleau-Ponty",
+          "works": [
+            "zola"
+          ]
+        },
+        {
+          "title": "Dédoublement créateur",
+          "bullets": [
+            "moi social ≠ moi profond",
+            "double génitif",
+            "mémoire involontaire"
+          ],
+          "reperes": "Proust (Contre Sainte-Beuve)",
+          "works": [
+            "woolf"
+          ]
+        },
+        {
+          "title": "Effacement & Co-création",
+          "bullets": [
+            "auteur = personne",
+            "langage & intertextualité",
+            "mort de l'Auteur → lecteur",
+            "œuvre ouverte"
+          ],
+          "reperes": "Valéry, Barthes, Foucault / Beckett, Calvino, Eco, Bakhtine / Kristeva",
+          "works": [
+            "platon",
+            "woolf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "5. Conditions matérielles, sociales & éthiques",
+      "subtitle": "Moyens concrets, marché de l'art et posture mentale de l'artiste",
+      "color": {
+        "main": "#db2777",
+        "bg": "#fdf2f8",
+        "text": "#be185d"
+      },
+      "cards": [
+        {
+          "title": "Matérialité & Indépendance",
+          "bullets": [
+            "500 £ + lieu à soi",
+            "Judith Shakespeare",
+            "Aphra Behn · Quiller-Couch",
+            "misère de Mahoudeau"
+          ],
+          "reperes": "Woolf, Quiller-Couch, Zola",
+          "works": [
+            "woolf",
+            "zola"
+          ]
+        },
+        {
+          "title": "Marché & Institutions",
+          "bullets": [
+            "vénalité ≠ autonomie",
+            "profession vs vocation",
+            "Naudet & Fagerolles",
+            "Salon officiel"
+          ],
+          "reperes": "Rousseau, Flaubert, Heinich, Zola",
+          "works": [
+            "zola",
+            "platon"
+          ]
+        },
+        {
+          "title": "Posture mentale & Forme",
+          "bullets": [
+            "colère & ego (Mr A)",
+            "phrase d'homme ≠ Austen / Carmichael",
+            "esprit androgyne",
+            "incandescence"
+          ],
+          "reperes": "Woolf, Coleridge, Shakespeare",
+          "works": [
+            "woolf"
+          ]
+        }
+      ]
+    }
+  ]
+}

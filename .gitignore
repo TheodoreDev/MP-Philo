@@ -1,0 +1,36 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Données persistantes (ne jamais versionner la base ni les fichiers uploadés)
+data/app.db
+data/app.db-shm
+data/app.db-wal
+data/app.db*
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Sauvegardes
+backups/
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Système & journaux
+.DS_Store
+Thumbs.db
+*.log

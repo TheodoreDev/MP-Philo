@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    container_name: mp-philo
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      # Publié uniquement sur localhost : placez Caddy (HTTPS) devant en production
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Toutes les données persistantes (SQLite, uploads, JSON éditables)
+      - ./data:/app/data
+      # Monté en fichier plutôt que via env_file afin d'éviter l'interpolation des '$' du hash Argon2
+      - ./.env:/app/.env:ro
+    environment:
+      DATA_DIR: /app/data
+      ENV_FILE: /app/.env
+      # Le port n'est exposé que sur 127.0.0.1 (derrière reverse proxy local)
+      FORWARDED_ALLOW_IPS: "*"

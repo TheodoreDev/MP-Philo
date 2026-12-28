@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Surfaces et textes académiques */
+  --color-page: #f8fafc;
+  --color-card: #ffffff;
+  --color-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-line-med: #cbd5e1;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-light: #64748b;
+
+  /* Palette des 3 œuvres & 5 pôles (fidèle à la synthèse originale) */
+  --color-platon: #3b82f6;
+  --color-platon-bg: #eff6ff;
+  --color-platon-border: #bfdbfe;
+  --color-platon-text: #1d4ed8;
+
+  --color-zola: #f59e0b;
+  --color-zola-deep: #f97316;
+  --color-zola-bg: #fffbeb;
+  --color-zola-border: #fde68a;
+  --color-zola-text: #b45309;
+
+  --color-woolf: #db2777;
+  --color-woolf-bg: #fdf2f8;
+  --color-woolf-border: #fbcfe8;
+  --color-woolf-text: #be185d;
+
+  --color-pole-teal: #14b8a6;
+  --color-pole-teal-bg: #f0fdfa;
+  --color-pole-teal-border: #99f6e4;
+  --color-pole-teal-text: #0f766e;
+
+  --color-pole-purple: #a855f7;
+  --color-pole-purple-bg: #faf5ff;
+  --color-pole-purple-border: #e9d5ff;
+  --color-pole-purple-text: #7e22ce;
+
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-page);
+  color: var(--color-ink);
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Animation de mise en valeur lors du saut dialectique dans la matrice 2×2 */
+@keyframes dialectic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.45);
+    transform: scale(1);
+  }
+  40% {
+    box-shadow: 0 0 0 8px rgba(15, 23, 42, 0.08);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0);
+    transform: scale(1);
+  }
+}
+
+.animate-dialectic-pulse {
+  animation: dialectic-pulse 0.75s ease-out;
+}

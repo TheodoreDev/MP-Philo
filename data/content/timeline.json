@@ -1,0 +1,179 @@
+{
+  "_doc": {
+    "description": "Frise chronologique en 6 étapes pour la vue « Frise historique ».",
+    "format": "Les champs title et caption acceptent **texte en gras**.",
+    "categories_autorisees": [
+      "avant",
+      "sacralisation",
+      "deconstruction"
+    ],
+    "tones_accent_autorises": [
+      "blue",
+      "orange"
+    ],
+    "validation": "Exécutez `python scripts/validate_content.py` après modification."
+  },
+  "title": "Six étapes historiques font passer l'artiste du statut d'**intermédiaire** à celui de **sujet effacé**",
+  "caption": "Cette généalogie retrace le basculement progressif d'un modèle où la création appartient à Dieu ou aux Muses vers le **sacre romantique du génie** (XVIIIe–XIXe siècles), suivi d'une double critique contemporaine : réhabilitation du travail et effacement de la figure de l'Auteur.",
+  "legend": [
+    {
+      "label": "Avant le créateur",
+      "colors": [
+        "#94a3b8"
+      ]
+    },
+    {
+      "label": "Sacralisation",
+      "colors": [
+        "#3b82f6"
+      ]
+    },
+    {
+      "label": "Démystification & effacement",
+      "colors": [
+        "#f97316",
+        "#a855f7"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-1",
+      "era": "Antiquité grecque",
+      "eraSub": "",
+      "category": "avant",
+      "color": "#94a3b8",
+      "pillBg": "#f1f5f9",
+      "pillText": "#334155",
+      "nodeSymbol": null,
+      "title": "Artisan (technè / poiesis) ou Inspiré (en-theos)",
+      "accent": null,
+      "tags": [
+        "Original = Premier (Idées)",
+        "Ni nouveauté radicale",
+        "Ni créateur"
+      ],
+      "thinkers": [
+        "Platon (Ion, République X)",
+        "Homère"
+      ]
+    },
+    {
+      "id": "step-2",
+      "era": "Moyen Âge",
+      "eraSub": "Judéo-christianisme",
+      "category": "avant",
+      "color": "#94a3b8",
+      "pillBg": "#f1f5f9",
+      "pillText": "#334155",
+      "nodeSymbol": null,
+      "title": "Modèle théologique exclusif",
+      "accent": null,
+      "tags": [
+        "Créateur = Dieu seul (ex nihilo)",
+        "Homme = créature"
+      ],
+      "thinkers": []
+    },
+    {
+      "id": "step-3",
+      "era": "Renaissance",
+      "eraSub": "XVe–XVIe s.",
+      "category": "sacralisation",
+      "color": "#3b82f6",
+      "pillBg": "#eff6ff",
+      "pillText": "#1d4ed8",
+      "nodeSymbol": null,
+      "title": "Émergence progressive de l'artiste / auteur",
+      "accent": null,
+      "tags": [
+        "Transfert des pouvoirs divins",
+        "Continuité de la fureur (furor)",
+        "Cuillère sans modèle naturel"
+      ],
+      "thinkers": [
+        "Panofsky",
+        "Nicolas de Cues",
+        "Pic de la Mirandole",
+        "Ronsard"
+      ]
+    },
+    {
+      "id": "step-4",
+      "era": "XVIIIe–XIXe s.",
+      "eraSub": "Lumières & Romantisme",
+      "category": "sacralisation",
+      "color": "#3b82f6",
+      "pillBg": "#eff6ff",
+      "pillText": "#1d4ed8",
+      "nodeSymbol": null,
+      "title": "Sacre de l'écrivain & Régime de singularité",
+      "accent": {
+        "text": "▲ Sommet de la sacralisation",
+        "tone": "blue"
+      },
+      "tags": [
+        "Génie donnant ses règles (originalité, exemplarité, mystère)",
+        "Passage profession → vocation"
+      ],
+      "thinkers": [
+        "Kant (§46, §49)",
+        "Bénichou",
+        "Heinich",
+        "Rousseau",
+        "Flaubert",
+        "Zola (critique du romantisme)"
+      ]
+    },
+    {
+      "id": "step-5",
+      "era": "XXe siècle",
+      "eraSub": "Crise & Démystification",
+      "category": "deconstruction",
+      "color": "#f97316",
+      "pillBg": "#fff7ed",
+      "pillText": "#c2410c",
+      "nodeSymbol": "↓",
+      "title": "Travailleur, sujet dédoublé ou « mort de l'auteur »",
+      "accent": {
+        "text": "↓ Inversion critique",
+        "tone": "orange"
+      },
+      "tags": [
+        "Critique du génie (labeur, ordre matériel, conditions sociales)",
+        "Parole première & moi profond",
+        "Langage / lecteur",
+        "Retour du divin (Klee, Kandinsky)"
+      ],
+      "thinkers": [
+        "Valéry",
+        "Nietzsche",
+        "Alain",
+        "Céline",
+        "Woolf",
+        "Merleau-Ponty",
+        "Proust",
+        "Barthes",
+        "Foucault",
+        "Calvino"
+      ]
+    },
+    {
+      "id": "step-6",
+      "era": "Aujourd'hui",
+      "eraSub": "XXIe s.",
+      "category": "deconstruction",
+      "color": "#a855f7",
+      "pillBg": "#faf5ff",
+      "pillText": "#7e22ce",
+      "nodeSymbol": null,
+      "title": "Création sans sujet humain ?",
+      "accent": null,
+      "tags": [
+        "Nouvel enjeu de l'auctorialité",
+        "Intelligence artificielle (IA)"
+      ],
+      "thinkers": []
+    }
+  ]
+}
