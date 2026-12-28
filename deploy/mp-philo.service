@@ -1,0 +1,26 @@
+[Unit]
+Description=Plateforme de révision MP-Philo (Les arcanes de la création)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/MP-Philo
+Environment="ENV_FILE=/home/pi/MP-Philo/.env"
+Environment="DATA_DIR=/home/pi/MP-Philo/data"
+Environment="FRONTEND_DIST=/home/pi/MP-Philo/frontend/dist"
+Environment="FORWARDED_ALLOW_IPS=127.0.0.1"
+ExecStart=/home/pi/MP-Philo/backend/.venv/bin/uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips ${FORWARDED_ALLOW_IPS}
+Restart=on-failure
+RestartSec=5
+
+# Durcissement systemd
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/pi/MP-Philo/data
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

@@ -18,6 +18,7 @@ backups/
 node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 
 # Python
 __pycache__/
