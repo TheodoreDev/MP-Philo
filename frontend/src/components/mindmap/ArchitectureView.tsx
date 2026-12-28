@@ -94,8 +94,8 @@ export function ArchitectureView({ data }: { data: MindmapContent }) {
           <SearchInput
             value={query}
             onChange={setQuery}
-            placeholder="Rechercher une notion, un auteur…"
-            className="w-full lg:w-64"
+            placeholder="Rechercher notion, auteur…"
+            className="w-full lg:w-72"
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line/80">

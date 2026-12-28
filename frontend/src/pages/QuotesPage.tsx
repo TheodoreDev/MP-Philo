@@ -171,8 +171,8 @@ export function QuotesPage() {
         <SearchInput
           value={query}
           onChange={setQuery}
-          placeholder="Rechercher texte, locuteur, page, analyse…"
-          className="w-full md:w-72"
+          placeholder="Texte, locuteur, page, analyse…"
+          className="w-full md:w-80"
         />
       </div>
 
