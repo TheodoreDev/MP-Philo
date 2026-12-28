@@ -1,0 +1,298 @@
+{
+  "_doc": {
+    "description": "Matrice analytique 2×2 (Origine × Statut du sujet) et penseurs cliquables.",
+    "format": "Les champs title et nuance acceptent **texte en gras**.",
+    "contraintes": "Chaque thinker.quad doit exister dans quadrants[].id ; chaque thinker.opposeId et defaultSelected doivent exister dans thinkers[].id.",
+    "validation": "Exécutez `python scripts/validate_content.py` après modification."
+  },
+  "title": "Les modèles de création se répartissent entre **dépossession du sujet** et **maîtrise matérielle**",
+  "legend": [
+    "Œuvre au programme (Platon, Zola, Woolf)",
+    "Penseur du cours",
+    "⇄ Posture charnière"
+  ],
+  "axes": {
+    "origin": {
+      "exterieure": {
+        "kicker": "ORIGINE EXTÉRIEURE",
+        "title": "Dieu, don ou langage"
+      },
+      "immanente": {
+        "kicker": "ORIGINE IMMANENTE",
+        "title": "Travail, matière et forme"
+      }
+    },
+    "subject": {
+      "efface": {
+        "kicker": "STATUT DU SUJET",
+        "title": "Sujet effacé ou dépossédé"
+      },
+      "souverain": {
+        "kicker": "STATUT DU SUJET",
+        "title": "Sujet souverain ou lucide"
+      }
+    }
+  },
+  "quadrants": [
+    {
+      "id": "q1",
+      "origin": "exterieure",
+      "subject": "efface",
+      "title": "Le passeur dépossédé",
+      "desc": "Un souffle divin ou une structure langagière traverse le créateur",
+      "color": "#a855f7",
+      "bg": "#faf5ff",
+      "text": "#7e22ce"
+    },
+    {
+      "id": "q2",
+      "origin": "immanente",
+      "subject": "efface",
+      "title": "Le processus qui déborde le moi",
+      "desc": "L'œuvre en train de se faire décentre et dépasse le moi social",
+      "color": "#14b8a6",
+      "bg": "#f0fdfa",
+      "text": "#0f766e"
+    },
+    {
+      "id": "q3",
+      "origin": "exterieure",
+      "subject": "souverain",
+      "title": "L'élu ou le médiateur singulier",
+      "desc": "Un don naturel ou sacré fonde la singularité souveraine du génie",
+      "color": "#3b82f6",
+      "bg": "#eff6ff",
+      "text": "#1d4ed8"
+    },
+    {
+      "id": "q4",
+      "origin": "immanente",
+      "subject": "souverain",
+      "title": "L'artisan lucide & la tension créatrice",
+      "desc": "Le labeur, les conditions matérielles et le choix forgent l'œuvre",
+      "color": "#f97316",
+      "bg": "#fffbeb",
+      "text": "#b45309"
+    }
+  ],
+  "thinkers": [
+    {
+      "id": "platon-ion",
+      "quad": "q1",
+      "name": "Platon",
+      "sub": "Ion",
+      "programme": true,
+      "charniere": false,
+      "detail": "Dans Ion, le poète ne crée pas par savoir-faire (technè) mais par souffle divin : relié au dieu comme les anneaux de fer à la pierre d'Héraclée (l'aimant), il est « chose légère, ailée, sacrée » (534b) et simple « interprète des dieux ».",
+      "opposeId": "valery-poietique",
+      "opposeLabel": "Paul Valéry (Poïétique, se dégriser)",
+      "opposeReason": "pour opposer l'enthousiasme passif à la lucidité critique du choix poïétique."
+    },
+    {
+      "id": "zweig",
+      "quad": "q1",
+      "name": "Stefan Zweig",
+      "sub": "Extase",
+      "programme": false,
+      "charniere": false,
+      "detail": "Dans Le Mystère de la création artistique, Zweig décrit l'acte créateur comme une extase mystérieuse, un moment d'arrachement à soi-même qui échappe à toute explication rationnelle.",
+      "opposeId": "nietzsche",
+      "opposeLabel": "F. Nietzsche (Humain, trop humain §155)",
+      "opposeReason": "pour confronter la fascination du mystère extatique à la démystification du génie par le labeur."
+    },
+    {
+      "id": "barthes",
+      "quad": "q1",
+      "name": "Roland Barthes",
+      "sub": "Langage",
+      "programme": false,
+      "charniere": false,
+      "detail": "Avec « La Mort de l'auteur » (1967), Barthes retire à l'individu la paternité souveraine du texte : c'est le langage qui parle, et l'écriture est un tissage intertextuel dont le sens s'achève dans la naissance du lecteur.",
+      "opposeId": "kant",
+      "opposeLabel": "Emmanuel Kant (CFJ, §46 / §49)",
+      "opposeReason": "pour opposer la disparition structurale de l'auteur à l'originalité souveraine du génie."
+    },
+    {
+      "id": "foucault",
+      "quad": "q1",
+      "name": "Foucault / Beckett",
+      "sub": "« Qu’importe qui parle »",
+      "programme": false,
+      "charniere": false,
+      "detail": "En reprenant la formule de Beckett (« Qu'importe qui parle »), Foucault montre que l'auteur n'est pas une origine psychologique mais une fonction discursive qui organise les textes.",
+      "opposeId": "romantisme",
+      "opposeLabel": "Romantisme / Bénichou (Sacre de l’écrivain)",
+      "opposeReason": "pour mesurer le renversement historique entre le sacre du moi créateur et son effacement contemporain."
+    },
+    {
+      "id": "calvino",
+      "quad": "q1",
+      "name": "Italo Calvino",
+      "sub": "Sujet fantomatique",
+      "programme": false,
+      "charniere": false,
+      "detail": "Calvino qualifie le créateur de sujet « fantomatique » : loin d'être un maître tout-puissant, l'écrivain s'efface derrière les combinatoires du langage et des récits qui le traversent.",
+      "opposeId": "claude",
+      "opposeLabel": "Claude Lantier (L’Œuvre - prométhéen)",
+      "opposeReason": "pour contraster l'effacement ironique du sujet avec l'orgueil démiurgique du peintre zolien."
+    },
+    {
+      "id": "valery-oubli",
+      "quad": "q2",
+      "name": "Paul Valéry",
+      "sub": "« L’auteur n’est personne » ⇄",
+      "programme": false,
+      "charniere": true,
+      "detail": "Paradoxalement, le théoricien du travail lucide écrit aussi « Pourvu que je m'oublie, — je crée ! » : le processus créateur finit par dépasser l'individu empirique, qui n'est plus réductible à son état civil.",
+      "opposeId": "valery-poietique",
+      "opposeLabel": "Paul Valéry (Poïétique, se dégriser)",
+      "opposeReason": "pour montrer la double face de Valéry : décentrement de soi et contrôle rigoureux du matériau."
+    },
+    {
+      "id": "proust",
+      "quad": "q2",
+      "name": "Marcel Proust",
+      "sub": "Moi profond",
+      "programme": false,
+      "charniere": false,
+      "detail": "Dans Contre Sainte-Beuve, Proust distingue le « moi social » (habitudes, mondanités) du « moi profond » révélé par la mémoire involontaire : créer, c'est se recréer soi-même (double génitif de la création du moi).",
+      "opposeId": "sandoz",
+      "opposeLabel": "Sandoz (L’Œuvre - travail)",
+      "opposeReason": "pour comparer l'exploration intérieure de la mémoire involontaire à la méthode naturaliste et physiologique."
+    },
+    {
+      "id": "merleau",
+      "quad": "q2",
+      "name": "M. Merleau-Ponty",
+      "sub": "Cézanne",
+      "programme": false,
+      "charniere": false,
+      "detail": "Dans Le Doute de Cézanne, l'artiste n'est « pas au centre de lui-même » : sa vie ne trouve son équilibre que dans l'œuvre future. Par la « parole première », il crée des possibles et rend visible ce que l'habitude cachait.",
+      "opposeId": "alain",
+      "opposeLabel": "Alain (Ordre matériel)",
+      "opposeReason": "pour nuancer la maîtrise artisanale par l'inquiétude phénoménologique d'une œuvre qui oriente toute une vie."
+    },
+    {
+      "id": "romantisme",
+      "quad": "q3",
+      "name": "Romantisme / Bénichou",
+      "sub": "Sacre de l’écrivain",
+      "programme": false,
+      "charniere": false,
+      "detail": "Paul Bénichou analyse le « sacre de l'écrivain » (1750–1850) : l'artiste devient un prophète laïc doté d'une vocation quasi religieuse, exigeant singularité et autonomie face aux valeurs marchandes.",
+      "opposeId": "celine",
+      "opposeLabel": "L.-F. Céline (Labeur d’ouvrier)",
+      "opposeReason": "pour opposer la sacralisation romantique du poète à la démystification de l'écriture comme « arts ménagers »."
+    },
+    {
+      "id": "kant",
+      "quad": "q3",
+      "name": "Emmanuel Kant",
+      "sub": "CFJ, §46 / §49",
+      "programme": false,
+      "charniere": false,
+      "detail": "Le génie est le don naturel par lequel la nature donne ses règles à l'art : il ne suit pas de recettes, fait école par exemplarité, met en échec l'explication rationnelle et éveille chez autrui sa propre originalité.",
+      "opposeId": "nietzsche",
+      "opposeLabel": "F. Nietzsche (Humain, trop humain §155)",
+      "opposeReason": "pour opposer le don naturel inimitable à l'éthique du travail acharné et de la sélection."
+    },
+    {
+      "id": "klee",
+      "quad": "q3",
+      "name": "Klee & Kandinsky",
+      "sub": "Participation au divin",
+      "programme": false,
+      "charniere": false,
+      "detail": "Au XXe siècle, Klee et Kandinsky réactivent une dimension spirituelle de l'art : loin de copier le visible, l'artiste rend visible une réalité supérieure et participe à une harmonie cosmique ou divine.",
+      "opposeId": "woolf",
+      "opposeLabel": "Virginia Woolf (Un lieu à soi)",
+      "opposeReason": "pour confronter cette spiritualité abstraite à l'ancrage matériel et social (500 £ et une chambre à soi)."
+    },
+    {
+      "id": "claude",
+      "quad": "q3",
+      "name": "Claude Lantier",
+      "sub": "L’Œuvre (prométhéen)",
+      "programme": true,
+      "charniere": false,
+      "detail": "Dans L'Œuvre de Zola, Claude incarne la démesure romantique : obsédé par une vision idéale (« barre en travers du crâne »), il s'enferme dans son atelier et finit par détruire ses toiles puis sa propre vie.",
+      "opposeId": "sandoz",
+      "opposeLabel": "Sandoz (L’Œuvre - travail)",
+      "opposeReason": "pour opposer l'impuissance tragique de l'idéalisme pur à la fécondité régulière du travail quotidien."
+    },
+    {
+      "id": "alain",
+      "quad": "q4",
+      "name": "Alain",
+      "sub": "Ordre matériel",
+      "programme": false,
+      "charniere": false,
+      "detail": "Dans le Système des Beaux-Arts, l'idée ne précède pas l'exécution : c'est l'appui inflexible de la matière (mots, sons, couleurs) qui libère l'artiste, alors que la pure fantaisie mène à la répétition mécanique.",
+      "opposeId": "platon-ion",
+      "opposeLabel": "Platon (Ion)",
+      "opposeReason": "pour opposer la liberté conquise par la contrainte matérielle à la dépossession inspirée."
+    },
+    {
+      "id": "valery-poietique",
+      "quad": "q4",
+      "name": "Paul Valéry",
+      "sub": "Poïétique, se dégriser ⇄",
+      "programme": false,
+      "charniere": true,
+      "detail": "L'inspiration est un mythe rétrospectif du lecteur. Créer exige de « se dégriser », de rejeter « l'algue folle du cerveau » et de recombiner des modèles avec rigueur : le vrai créateur est un inspirant, non un inspiré.",
+      "opposeId": "platon-ion",
+      "opposeLabel": "Platon (Ion)",
+      "opposeReason": "pour opposer le calcul poïétique et le choix lucide au délire divin du rhapsode."
+    },
+    {
+      "id": "nietzsche",
+      "quad": "q4",
+      "name": "F. Nietzsche",
+      "sub": "Humain, trop humain §155",
+      "programme": false,
+      "charniere": false,
+      "detail": "L'admiration pour le génie vient de notre ignorance de la genèse de l'œuvre : « Tous les grands hommes étaient de grands travailleurs, infatigables quand il s'agissait d'inventer, mais aussi de rejeter, de trier, de remanier. »",
+      "opposeId": "kant",
+      "opposeLabel": "Emmanuel Kant (CFJ, §46 / §49)",
+      "opposeReason": "pour démystifier le « miracle » du don naturel en dévoilant l'atelier du travailleur."
+    },
+    {
+      "id": "celine",
+      "quad": "q4",
+      "name": "L.-F. Céline",
+      "sub": "Labeur d’ouvrier",
+      "programme": false,
+      "charniere": false,
+      "detail": "Céline fait descendre l'art de son piédestal en comparant l'écriture aux « arts ménagers » : un labeur d'ouvrier fait de nettoyage, de reprise et de transformation du matériau le plus cru.",
+      "opposeId": "romantisme",
+      "opposeLabel": "Romantisme / Bénichou (Sacre de l’écrivain)",
+      "opposeReason": "pour faire tomber la posture sacralisée de l'écrivain prophète au rang de l'artisanat quotidien."
+    },
+    {
+      "id": "sandoz",
+      "quad": "q4",
+      "name": "Sandoz",
+      "sub": "L’Œuvre (travail)",
+      "programme": true,
+      "charniere": false,
+      "detail": "Alter ego de Zola, Sandoz défend une physiologie de l'art (« produit du corps entier ») et un acharnement quotidien à sa table de travail, seul rempart contre les fantasmagories destructrices — même si ce labeur le ronge.",
+      "opposeId": "claude",
+      "opposeLabel": "Claude Lantier (L’Œuvre - prométhéen)",
+      "opposeReason": "pour illustrer au sein même de L'Œuvre le contraste entre discipline constructive et fièvre stérile."
+    },
+    {
+      "id": "woolf",
+      "quad": "q4",
+      "name": "Virginia Woolf",
+      "sub": "Un lieu à soi ⇄",
+      "programme": true,
+      "charniere": true,
+      "detail": "Woolf lie indissociablement conditions matérielles (500 £ et un lieu à soi), travail formel de la langue (briser la « phrase d'homme ») et posture mentale : dépasser la colère et l'ego pour atteindre l'incandescence androgyne.",
+      "opposeId": "platon-ion",
+      "opposeLabel": "Platon (Ion)",
+      "opposeReason": "pour opposer l'incandescence lucide et matériellement ancrée au mythe d'un souffle qui tomberait du ciel."
+    }
+  ],
+  "defaultSelected": "platon-ion",
+  "nuance": "**Nuance de dissertation (⇄) :** **Paul Valéry** (entre oubli de soi et lucidité poïétique) et **Virginia Woolf** (entre conditions matérielles/travail formel et incandescence impersonnelle) se situent à la charnière de deux postures — un levier idéal pour dépasser les oppositions binaires."
+}

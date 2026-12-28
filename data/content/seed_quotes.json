@@ -1,0 +1,126 @@
+{
+  "_doc": {
+    "description": "Citations initiales insérées une seule fois au premier démarrage de la base SQLite (drapeau quotes_seeded dans app_meta).",
+    "champs": {
+      "text": "Texte exact de la citation (sans guillemets extérieurs).",
+      "analysis": "Courte analyse pour la révision active.",
+      "speaker": "Personnage, narrateur ou auteur.",
+      "page": "Référence libre (ex. '534b', 'Chap. II', 'p. 112').",
+      "work": "Identifiant d'œuvre : 'platon', 'zola' ou 'woolf'."
+    }
+  },
+  "quotes": [
+    {
+      "text": "chose légère, ailée, sacrée",
+      "analysis": "Dans Ion, le poète ne crée pas par savoir-faire (technè) mais par souffle divin : relié au dieu comme les anneaux de fer à la pierre d'Héraclée (l'aimant), il est dépossédé de sa maîtrise.",
+      "speaker": "Socrate (Platon, Ion)",
+      "page": "534b",
+      "work": "platon"
+    },
+    {
+      "text": "interprète des dieux",
+      "analysis": "Le rhapsode et le poète ne sont que des intermédiaires (herméneutes) traversés par la parole divine, privés du statut de créateur autonome.",
+      "speaker": "Socrate (Platon, Ion)",
+      "page": "Ion",
+      "work": "platon"
+    },
+    {
+      "text": "dieu présent en nous",
+      "analysis": "Sens étymologique d'« enthousiaste » (en-theos) : l'inspiration est une possession divine qui prive l'artiste de sa raison et de son savoir technique.",
+      "speaker": "Platon (cours sur Ion)",
+      "page": "Ion",
+      "work": "platon"
+    },
+    {
+      "text": "un art sans art",
+      "analysis": "Paradoxe central d'Ion : l'art du poète échappe au savoir maîtrisé (technè) et fait de l'artiste un simple messager dépossédé de son œuvre.",
+      "speaker": "Platon (cours sur Ion)",
+      "page": "Ion",
+      "work": "platon"
+    },
+    {
+      "text": "Ce fut un meurtre véritable, un écrasement : tout disparut dans une bouillie fangeuse.",
+      "analysis": "Illustre la crise de l'artiste incapable d'incarner sa vision dans la matière : Claude préfère détruire sa toile plutôt que d'accepter l'échec de son travail.",
+      "speaker": "Narrateur (Claude Lantier)",
+      "page": "Chap. II",
+      "work": "zola"
+    },
+    {
+      "text": "J'ai fermé la porte du monde derrière moi, et j'ai jeté la clef par la fenêtre",
+      "analysis": "Exprime l'isolement extrême et la fuite hors du réel : Claude s'enferme dans son atelier et dans sa passion créatrice au détriment de sa vie personnelle.",
+      "speaker": "Claude Lantier",
+      "page": "Chap. IX",
+      "work": "zola"
+    },
+    {
+      "text": "Chienne de misère, va ! Si ce n'est pas à se ficher à l'eau, que de ne pouvoir seulement acheter deux tringles !...",
+      "analysis": "Montre comment l'absence d'un ordre matériel solide (faute d'armature en fer) cause l'effondrement physique de La Baigneuse et ruine le travail du sculpteur.",
+      "speaker": "Mahoudeau",
+      "page": "Chap. VIII",
+      "work": "zola"
+    },
+    {
+      "text": "S'il y avait moins de mauvaises toiles au Salon officiel, la moyenne y était à coup sûr plus banale et plus médiocre",
+      "analysis": "Critique l'art académique sanctionné par l'institution officielle, qui privilégie la conformité et l'imitation plutôt que la prise de risque créative.",
+      "speaker": "Narrateur",
+      "page": "Chap. V",
+      "work": "zola"
+    },
+    {
+      "text": "Et il [Naudet] causa de Fagerolles comme d'un peintre à lui, d'un ouvrier à ses gages, qu'il gourmandait souvent.",
+      "analysis": "Montre la dépossession de l'artiste par la spéculation marchande : l'art perd son autonomie quand le peintre devient un exécutant soumis aux marchands.",
+      "speaker": "Narrateur (à propos de Naudet et Fagerolles)",
+      "page": "Chap. X",
+      "work": "zola"
+    },
+    {
+      "text": "Il y avait là un retour inconscient, fatal, au romantisme tourmenté, d'où était parti l'artiste, autrefois.",
+      "analysis": "Illustre la difficulté de renouveler sa création : sans apport de travail neuf ou de vision fraîche, l'artiste retombe machinalement dans les modèles anciens.",
+      "speaker": "Narrateur (à propos de Bongrand)",
+      "page": "Chap. X",
+      "work": "zola"
+    },
+    {
+      "text": "En travaillant très dur, elle gagna assez pour vivre. L'importance de ce fait pèse plus lourd que tout ce qu'elle a écrit [...], car c'est là que commença la liberté de son esprit",
+      "analysis": "L'émancipation intellectuelle et la création ne découlent pas d'un miracle poétique abstrait, mais de l'autonomie financière conquise par Aphra Behn.",
+      "speaker": "Virginia Woolf (à propos d'Aphra Behn)",
+      "page": "Chap. IV",
+      "work": "woolf"
+    },
+    {
+      "text": "Les choses étant ce qu'elles sont, la théorie du génie poétique qui souffle, riche ou pauvre, où le vent le porte, est tout sauf vraie",
+      "analysis": "En s'appuyant sur Quiller-Couch, Woolf démythifie la vision romantique de l'inspiration : sans ressources matérielles ni éducation, le talent reste muet.",
+      "speaker": "Virginia Woolf (citant Quiller-Couch)",
+      "page": "Chap. VI",
+      "work": "woolf"
+    },
+    {
+      "text": "Pourquoi m'ennuyais-je ? En partie à cause de la domination de la lettre J et de l'aridité qu'elle répandait dans son ombre comme un hêtre géant. Rien ne poussera ici",
+      "analysis": "L'écriture de Mr A symbolise une création engluée dans l'affirmation constante du « Je » (l'ego), qui stérilise l'énergie créatrice et empêche le vivant d'émerger.",
+      "speaker": "Narratrice (à propos de Mr A)",
+      "page": "Chap. VI",
+      "work": "woolf"
+    },
+    {
+      "text": "Les femmes, durant tous ces siècles, avaient servi de verres grossissants dont le magique et délicieux pouvoir réfléchissait la silhouette naturelle d'un homme en multipliant sa taille par deux",
+      "analysis": "Constat à la British Library : la posture de domination masculine repose sur la subordination des femmes, utilisées comme stimulant narcissique artificiel pour les créateurs.",
+      "speaker": "Narratrice (British Library)",
+      "page": "Chap. II",
+      "work": "woolf"
+    },
+    {
+      "text": "Il est néfaste pour celui ou celle qui écrit de penser à son propre sexe. Il est néfaste d'être purement et simplement un homme ou une femme ; il faut être féminin-masculin ou masculin-féminin",
+      "analysis": "Pour atteindre l'incandescence créatrice, l'esprit doit dépasser l'assignation de genre : l'esprit androgyne permet la fusion féconde de l'intellect et du sensible.",
+      "speaker": "Virginia Woolf",
+      "page": "Chap. VI",
+      "work": "woolf"
+    },
+    {
+      "text": "La ligne flottait dans le courant. Cette ligne se balançait [...] jusqu'à vous savez, quand ça mord, la soudaine sédimentation d'une idée au bout de la ligne",
+      "analysis": "La genèse de l'idée poétique n'est pas une fabrication mécanique, mais une attente attentive du flux de conscience où la pensée émerge et « mord » à l'hameçon de l'esprit.",
+      "speaker": "Narratrice",
+      "page": "Chap. I",
+      "work": "woolf"
+    }
+  ]
+}
