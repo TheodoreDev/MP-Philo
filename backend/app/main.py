@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request, status
@@ -14,6 +15,8 @@ from .config import Settings, load_settings
 from .db import init_db
 from .routers import auth, content, courses, quotes
 from .security import LoginRateLimiter, PasswordVerifier, SessionManager
+
+logger = logging.getLogger("uvicorn.error")
 
 
 def _safe_static_file(dist_dir: Path, relative_path: str) -> Path | None:
@@ -34,6 +37,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         init_db(resolved_settings)
+        logger.info(
+            "Démarrage MP-Philo — DATA_DIR=%s | FRONTEND_DIST=%s",
+            resolved_settings.data_dir,
+            resolved_settings.frontend_dist,
+        )
+        if not (resolved_settings.frontend_dist / "index.html").is_file():
+            logger.warning(
+                "Build frontend introuvable : %s/index.html absent.",
+                resolved_settings.frontend_dist,
+            )
         yield
 
     app = FastAPI(
@@ -99,8 +112,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 status_code=status.HTTP_404_NOT_FOUND,
                 content={
                     "detail": (
-                        "Build frontend introuvable (frontend/dist). "
-                        "En développement, utilisez le serveur Vite (`npm run dev`)."
+                        f"Build frontend introuvable ({dist_dir}). "
+                        "En développement, utilisez le serveur Vite (`npm run dev`), "
+                        "ou lancez `cd frontend && npm run build`."
                     )
                 },
             )

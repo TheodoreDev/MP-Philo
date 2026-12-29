@@ -121,13 +121,31 @@ Les tests vérifient l'authentification (401 sur toutes les routes privées, rat
    docker compose build
    docker compose run --rm -v "$PWD:/work" -w /work app python setup_auth.py
    ```
-3. Définissez `COOKIE_SECURE=true` dans `.env` si vous utilisez Caddy/HTTPS.
+3. Laissez **`COOKIE_SECURE=false`** dans `.env` si vous accédez à l'application en HTTP par l'IP du Raspberry Pi (ou via Tailscale). Ne passez `COOKIE_SECURE=true` que derrière HTTPS (Caddy, `tailscale serve`, etc.), sinon le navigateur refusera d'envoyer le cookie de connexion.
 4. Lancez le conteneur :
    ```bash
    docker compose up -d
    ```
-   Le service écoute uniquement sur `127.0.0.1:8000` et monte `./data` ainsi que `./.env` en lecture seule (montage fichier plutôt que `env_file` pour éviter l'interpolation des `$` du hash Argon2).
-5. Placez Caddy devant (voir `deploy/Caddyfile`).
+   Par défaut, le service écoute sur `0.0.0.0:8000` : il est donc directement joignable depuis n'importe quel appareil de votre réseau local via `http://<IP_DU_PI>:8000`. Il monte `./data` ainsi que `./.env` en lecture seule (montage fichier plutôt que `env_file` pour éviter l'interpolation des `$` du hash Argon2).
+5. *(Optionnel)* Si vous placez un reverse proxy HTTPS (Caddy) sur l'hôte devant Docker, définissez dans l'environnement `BIND_HOST=127.0.0.1`, `FORWARDED_ALLOW_IPS=172.16.0.0/12,127.0.0.1` et `COOKIE_SECURE=true`.
+
+#### Accès depuis l'extérieur sans nom de domaine
+
+- **Tailscale (recommandé)** : gratuit, sans nom de domaine, sans port à ouvrir sur la box et chiffré de bout en bout. Installez Tailscale sur le Raspberry Pi et sur vos appareils (PC, iPad, téléphone), puis accédez à l'application via `http://<IP_TAILSCALE_DU_PI>:8000` (avec `COOKIE_SECURE=false`), ou en HTTPS automatique via `tailscale serve` (avec `COOKIE_SECURE=true`).
+- **Redirection de port sur la box (déconseillé en HTTP pur)** : ouvrir le port `8000` en HTTP en clair sur Internet expose votre mot de passe et votre cookie de session à l'interception. Si vous souhaitez un accès direct sans VPN ni achat de nom de domaine, utilisez plutôt un sous-domaine gratuit **DuckDNS** associé à **Caddy** pour obtenir du HTTPS automatique.
+
+#### Dépannage : `Build frontend introuvable`
+
+L'image Docker contient bien `/app/frontend/dist/index.html`. Si vous voyez ce message JSON dans le navigateur, il s'agit en général d'un processus `uvicorn` lancé hors Docker qui occupe déjà le port `8000` (sans `frontend/dist` compilé), ou d'une variable `FRONTEND_DIST` erronée dans `.env` :
+
+```bash
+docker ps
+sudo ss -tlnp | grep 8000
+docker compose logs --tail=30 app
+docker compose exec app ls -la /app/frontend/dist
+```
+
+(Pensez aussi à vérifier le port dans l'URL : `:8000` et non `:800`.)
 
 ### Option B — Sans Docker (`systemd` + `Caddy`)
 
